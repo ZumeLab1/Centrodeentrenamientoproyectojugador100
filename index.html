@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07150f" />
+  <title>Proyecto Jugador | Área del alumno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0a0d0b; --surface:#111713; --surface-2:#18201b; --line:rgba(232,244,233,.11); --green:#54e66d; --lime:#c9f457; --text:#f4f6f1; --muted:#9da79d; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--text); background:var(--bg); font-family:"DM Sans",sans-serif; min-width:320px; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle at 84% -8%,rgba(201,244,87,.10),transparent 27rem),radial-gradient(circle at -8% 28%,rgba(78,105,92,.12),transparent 29rem); }
+    .shell { width:min(1180px,calc(100% - 40px)); margin:auto; position:relative; }
+    header { padding:26px 0; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .logo { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font:800 22px/1 "Barlow Condensed",sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+    .logo-mark { width:29px; height:29px; display:grid; place-items:center; color:#0a0d0b; background:var(--lime); clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%); font-size:14px; }
+    .logo span { color:var(--lime); }
+    .status { color:var(--muted); font-size:13px; display:flex; align-items:center; gap:8px; }
+    .status i { display:block; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 13px var(--green); }
+    .hero { padding:76px 0 50px; display:grid; grid-template-columns:1.25fr .75fr; gap:44px; align-items:end; }
+    .eyebrow { color:var(--lime); text-transform:uppercase; letter-spacing:.15em; font:700 14px/1 "Barlow Condensed",sans-serif; }
+    h1 { font:800 clamp(48px,8vw,96px)/.85 "Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:-.035em; margin:13px 0 22px; max-width:700px; }
+    h1 em { font-style:normal; color:var(--green); }
+    .hero p { color:var(--muted); font-size:16px; line-height:1.65; margin:0; max-width:530px; }
+    .hero-side { padding:22px 0 7px; border-left:1px solid var(--line); padding-left:25px; }
+    .hero-side strong { font:700 49px/.8 "Barlow Condensed",sans-serif; color:var(--lime); display:block; }
+    .hero-side span { color:var(--muted); font-size:13px; line-height:1.4; display:block; margin-top:8px; max-width:180px; }
+    .jump { display:flex; flex-wrap:wrap; gap:9px; padding:0 0 42px; }
+    .jump a { color:#c8d9cd; text-decoration:none; border:1px solid var(--line); padding:8px 12px; border-radius:99px; font-size:12px; transition:.2s; }
+    .jump a:hover { color:#0a0d0b; background:var(--lime); border-color:var(--lime); }
+    main { padding-bottom:70px; }
+    .section { margin-top:50px; scroll-margin-top:24px; }
+    .section-title { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:17px; }
+    .section-title h2 { font:700 27px/1 "Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; margin:0; }
+    .section-title span { color:var(--muted); font-size:12px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .card { display:flex; flex-direction:column; justify-content:space-between; min-height:178px; padding:21px; background:linear-gradient(145deg,rgba(31,39,33,.94),rgba(16,21,18,.98)); border:1px solid var(--line); text-decoration:none; color:var(--text); border-radius:13px; overflow:hidden; position:relative; transition:transform .22s,border-color .22s,background .22s; }
+    .card:after { content:""; position:absolute; width:130px; height:130px; right:-62px; top:-61px; background:radial-gradient(circle,rgba(201,244,87,.16),transparent 68%); }
+    .card:hover { transform:translateY(-4px); border-color:rgba(201,244,87,.7); background:linear-gradient(145deg,#273129,#151b17); }
+    .number { color:var(--lime); font:700 13px/1 "Barlow Condensed",sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .card h3 { margin:0; max-width:250px; font:700 30px/.95 "Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.015em; }
+    .open { align-self:flex-start; color:#c6d6c9; font-size:11px; letter-spacing:.09em; text-transform:uppercase; display:flex; gap:6px; align-items:center; }
+    .open b { color:var(--lime); font-size:17px; line-height:10px; font-weight:400; }
+    details { background:rgba(20,26,22,.82); border:1px solid var(--line); border-radius:13px; overflow:hidden; }
+    summary { list-style:none; cursor:pointer; padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    summary::-webkit-details-marker { display:none; }
+    .summary-left { display:flex; align-items:center; gap:16px; }
+    .tag { color:#0a0d0b; background:var(--green); min-width:29px; height:29px; display:grid; place-items:center; border-radius:50%; font:800 14px/1 "Barlow Condensed",sans-serif; }
+    summary h3 { margin:0; font:700 25px/1 "Barlow Condensed",sans-serif; text-transform:uppercase; }
+    .chevron { color:var(--lime); font-size:22px; transition:transform .2s; } details[open] .chevron { transform:rotate(45deg); }
+    .blocks { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; padding:0 22px 22px; border-top:1px solid var(--line); padding-top:14px; }
+    .block { min-height:82px; padding:13px; text-decoration:none; color:#dce8de; background:rgba(255,255,255,.045); border:1px solid transparent; border-radius:8px; display:flex; flex-direction:column; justify-content:space-between; gap:7px; font-size:13px; font-weight:600; transition:.2s; }
+    .block:hover { border-color:rgba(201,244,87,.48); background:rgba(201,244,87,.08); color:#fff; }
+    .cards > details.card-details { min-height:178px; background:linear-gradient(145deg,rgba(31,39,33,.94),rgba(16,21,18,.98)); position:relative; transition:transform .22s,border-color .22s,background .22s; }
+    .cards > details.card-details:after { content:""; position:absolute; width:130px; height:130px; right:-62px; top:-61px; pointer-events:none; background:radial-gradient(circle,rgba(201,244,87,.16),transparent 68%); }
+    .cards > details.card-details:hover { transform:translateY(-4px); border-color:rgba(201,244,87,.7); background:linear-gradient(145deg,#273129,#151b17); }
+    .card-details summary { min-height:176px; padding:21px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; position:relative; }
+    .card-details summary h3 { max-width:250px; margin:38px 0 0; font-size:30px; line-height:.95; letter-spacing:.015em; }
+    .card-details .chevron { position:absolute; right:21px; bottom:18px; }
+    .card-details[open] summary { min-height:176px; }
+    .card-details .blocks { position:relative; z-index:1; }
+    .card-details[open] { border-color:rgba(201,244,87,.58); box-shadow:0 16px 42px rgba(0,0,0,.24); }
+    .card-details[open] .block { animation:block-rise .38s cubic-bezier(.22,1,.36,1) both; }
+    .card-details[open] .block:nth-child(2) { animation-delay:.035s; }
+    .card-details[open] .block:nth-child(3) { animation-delay:.07s; }
+    .card-details[open] .block:nth-child(4) { animation-delay:.105s; }
+    .card-details[open] .block:nth-child(5) { animation-delay:.14s; }
+    .card-details[open] .block:nth-child(6) { animation-delay:.175s; }
+    .card-details[open] .block:nth-child(7) { animation-delay:.21s; }
+    @keyframes block-rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .module-cards > .card-details[open] { grid-column:1 / -1; }
+    .video-cards > .card-details[open] { grid-column:1 / -1; }
+    #bonus .card-details .blocks { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .block small { font-size:10px; color:var(--green); letter-spacing:.08em; text-transform:uppercase; }
+    footer { border-top:1px solid var(--line); padding:25px 0 35px; color:#789080; font-size:12px; display:flex; justify-content:space-between; gap:15px; }
+    @media (max-width:760px) { .shell{width:min(100% - 28px,1180px)} header{padding:18px 0}.status{font-size:11px}.hero{padding:52px 0 35px;display:block}.hero-side{border-left:0;border-top:1px solid var(--line);padding:19px 0 0;margin-top:32px}.hero-side strong{font-size:41px}.cards{grid-template-columns:1fr}.card{min-height:156px}.blocks{grid-template-columns:repeat(2,1fr);padding:14px}.section{margin-top:42px} summary{padding:17px 14px}.summary-left{gap:11px}summary h3{font-size:21px} footer{display:block;line-height:1.7} }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="logo" href="#top"><span class="logo-mark">PJ</span> Proyecto <span>Jugador</span></a>
+      <div class="status"><i></i> Área del alumno</div>
+    </header>
+    <section class="hero" id="top">
+      <div><div class="eyebrow">Tu centro de evolución</div><h1>Entrena hoy.<br><em>Juega diferente.</em></h1><p>Todo el contenido de Proyecto Jugador, organizado para que evoluciones con constancia dentro y fuera del campo.</p></div>
+      <div class="hero-side"><strong>+500</strong><span>entrenamientos, clases y materiales para llevar tu juego a otro nivel.</span></div>
+    </section>
+    <nav class="jump"><a href="#bonus">Bonos</a><a href="#modulos">Módulos</a><a href="#videos">Videos</a><a href="#extra">Extra</a></nav>
+    <main>
+      <section class="section" id="bonus"><div class="section-title"><h2>Bonos</h2><span>Materiales para acelerar tu camino</span></div><div class="cards">
+        <a class="card" href="#" data-drive="bonus-planner"><span class="number">Bono 01</span><h3>Mapa de evolución</h3><span class="open"><b>↗</b> Abrir planificador de 4 semanas</span></a>
+        <a class="card" href="#" data-drive="bonus-inteligencia"><span class="number">Bono 02</span><h3>Inteligencia de juego</h3><span class="open"><b>↗</b> Acceder al contenido</span></a>
+        <details class="card-details"><summary><span class="number">Bono 03</span><h3>Videos por edad</h3><span class="chevron">+</span></summary><div class="blocks">
+          <a class="block" href="#" data-drive="idade-7-11">7–11 años <small>Abrir contenido ↗</small></a><a class="block" href="#" data-drive="idade-13-15">13–15 años <small>Abrir contenido ↗</small></a>
+        </div></details>
+      </div></section>
+      <section class="section" id="modulos"><div class="section-title"><h2>Formación del jugador</h2><span>Construye tu juego, paso a paso</span></div><div class="cards module-cards">
+        <a class="card" href="#" data-drive="modulo-1"><span class="number">Módulo 01</span><h3>Fundamentos</h3><span class="open"><b>↗</b> Acceder al módulo</span></a>
+        <details class="card-details"><summary><span class="number">Módulo 02</span><h3>Entrenamientos individuales</h3><span class="chevron">+</span></summary><div class="blocks">
+          <a class="block" href="#" data-drive="m2-parede">Pared <small>Bloque 01 ↗</small></a><a class="block" href="#" data-drive="m2-cones">Conos y botellas <small>Bloque 02 ↗</small></a><a class="block" href="#" data-drive="m2-quintal">Patio <small>Bloque 03 ↗</small></a><a class="block" href="#" data-drive="m2-rua">Calle <small>Bloque 04 ↗</small></a><a class="block" href="#" data-drive="m2-campo">Campo <small>Bloque 05 ↗</small></a><a class="block" href="#" data-drive="m2-academia">Gimnasio <small>Bloque 06 ↗</small></a><a class="block" href="#" data-drive="m2-praia">Playa <small>Bloque 07 ↗</small></a>
+        </div></details>
+        <details class="card-details"><summary><span class="number">Módulo 03</span><h3>Entrenamientos por objetivo</h3><span class="chevron">+</span></summary><div class="blocks">
+          <a class="block" href="#" data-drive="m3-passe">Pase <small>Bloque 01 ↗</small></a><a class="block" href="#" data-drive="m3-finalizacao">Finalización <small>Bloque 02 ↗</small></a><a class="block" href="#" data-drive="m3-dominio">Control y recepción <small>Bloque 03 ↗</small></a><a class="block" href="#" data-drive="m3-drible">Regate y conducción <small>Bloque 04 ↗</small></a><a class="block" href="#" data-drive="m3-velocidade">Velocidad y reacción <small>Bloque 05 ↗</small></a><a class="block" href="#" data-drive="m3-resistencia">Resistencia <small>Bloque 06 ↗</small></a><a class="block" href="#" data-drive="m3-coordenacao">Coordinación <small>Bloque 07 ↗</small></a>
+        </div></details>
+        <a class="card" href="#" data-drive="modulo-4"><span class="number">Módulo 04</span><h3>Mentalidad</h3><span class="open"><b>↗</b> Acceder al módulo</span></a>
+        <a class="card" href="#" data-drive="modulo-5"><span class="number">Módulo 05</span><h3>Nutrición</h3><span class="open"><b>↗</b> Acceder al módulo</span></a>
+      </div></section>
+      <section class="section" id="videos"><div class="section-title"><h2>Videos</h2><span>Elige cómo quieres entrenar</span></div><div class="cards video-cards">
+        <details class="card-details"><summary><span class="number">Videos 01</span><h3>500 videos de entrenamientos</h3><span class="chevron">+</span></summary><div class="blocks"><a class="block" href="#" data-drive="videos-500">Ver biblioteca completa <small>Abrir videos ↗</small></a></div></details>
+        <details class="card-details"><summary><span class="number">Videos 02</span><h3>Entrenamientos por objetivo</h3><span class="chevron">+</span></summary><div class="blocks">
+          <a class="block" href="#" data-drive="video-agilidade">Agilidad <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="video-controle">Control del balón <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="video-drible">Regate <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="video-explosao">Explosividad <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="video-passe-finalizacao">Pase y finalización <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="video-resistencia">Resistencia <small>Abrir videos ↗</small></a>
+        </div></details>
+        <details class="card-details"><summary><span class="number">Videos 03</span><h3>Entrenamientos por posición</h3><span class="chevron">+</span></summary><div class="blocks">
+          <a class="block" href="#" data-drive="posicao-atacante">Delantero <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="posicao-goleiro">Portero <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="posicao-lateral">Lateral <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="posicao-ponta">Extremo <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="posicao-volante">Mediocentro <small>Abrir videos ↗</small></a><a class="block" href="#" data-drive="posicao-zagueiro">Defensa central <small>Abrir videos ↗</small></a>
+        </div></details>
+      </div></section>
+      <section class="section" id="extra"><div class="section-title"><h2>Extra</h2><span>Contenido complementario</span></div><div class="cards"><a class="card" href="#" data-drive="extra-jogadas"><span class="number">Contenido extra</span><h3>Jugadas ensayadas</h3><span class="open"><b>↗</b> Acceder al contenido</span></a></div></section>
+    </main>
+    <footer><span>© Proyecto Jugador — Todos los derechos reservados.</span><span>Hecho para quienes quieren jugar a otro nivel.</span></footer>
+  </div>
+  <script>
+    const driveLinks = {
+      "bonus-planner": "https://drive.google.com/drive/folders/1xPeZEariWtVP5jCkliVgDWsKguAW8XYU?usp=drive_link",
+      "bonus-inteligencia": "https://drive.google.com/drive/folders/1_iWYLc1bEhtuEA8mdAv37uiIJPWQWYmP?usp=drive_link",
+      "idade-7-11": "https://drive.google.com/drive/folders/1Ny4zRdClQxXHttwxOBDmj4Nr4jvANcvM?usp=sharing",
+      "idade-13-15": "https://drive.google.com/drive/folders/1WORN3CktC21PPDTkz0NikQoKrmI6Q0Wb?usp=sharing",
+      "extra-jogadas": "https://drive.google.com/drive/folders/10TgM_c6CLyfjjo9mUHotdS3n32ARQYB7?usp=drive_link",
+      "modulo-1": "https://drive.google.com/drive/folders/1AT2dHYXUr23bfTyToRFGOYgd9aC_g1Dq?usp=drive_link",
+      "m2-parede": "https://drive.google.com/drive/folders/1nwy3O6nzXV6PuSaklmrYKY9Pp3uxDqoh?usp=drive_link",
+      "m2-cones": "https://drive.google.com/drive/folders/1tVJrqC0LTapWr6RvG7pYaSJDJNfrMtoj?usp=drive_link",
+      "m2-quintal": "https://drive.google.com/drive/folders/1v97SGt56mn1LApip1YXTYNzI3R95yL1D?usp=drive_link",
+      "m2-rua": "https://drive.google.com/drive/folders/1fuBM5uAK-bTWvl1J0RN8anKci6HrBfl5?usp=drive_link",
+      "m2-campo": "https://drive.google.com/drive/folders/14wA26UDT2Ghzy6B22Yg5ufGsFW-pJhT9?usp=drive_link",
+      "m2-academia": "https://drive.google.com/drive/folders/1v8EelMMThO0_3BLSCf_8eIlzsI2ZMRI4?usp=drive_link",
+      "m2-praia": "https://drive.google.com/drive/folders/1BP1qTGgi44M9CD9KpMCAzC7bUU119XFH?usp=drive_link",
+      "m3-passe": "https://drive.google.com/drive/folders/1A5LkoVBhNsR_3AujjlwXz6yPh7Btya6W?usp=drive_link",
+      "m3-finalizacao": "https://drive.google.com/drive/folders/1cz8pVuUJjdYmvjmb-FPKHnJSmQ2763Dx?usp=drive_link",
+      "m3-dominio": "https://drive.google.com/drive/folders/1ykQIu9YQulEQvyj7QiHHmgVKCOItkQzi?usp=drive_link",
+      "m3-drible": "https://drive.google.com/drive/folders/1d4YrTYYU9ze9xeVTAHvb7JhjrxtZxvxA?usp=drive_link",
+      "m3-velocidade": "https://drive.google.com/drive/folders/13ru9sFKuHVp4wVfq-M14mmr7AUdZSVVb?usp=drive_link",
+      "m3-resistencia": "https://drive.google.com/drive/folders/1FKJe8RMd3ikmLfdpPlyA7pluPBPTCSVv?usp=drive_link",
+      "m3-coordenacao": "https://drive.google.com/drive/folders/1DRKyqJKe-jibwHIn1TdSeZZVFHJbqlYq?usp=drive_link",
+      "modulo-4": "https://drive.google.com/drive/folders/1ilfTOFvKSvGTchF__sLZuQI3v2E4VrVu?usp=drive_link",
+      "modulo-5": "https://drive.google.com/drive/folders/1k2Wi4MDISYBGbqVA58ewqt3nrzuofg4C?usp=drive_link",
+      "videos-500": "https://drive.google.com/drive/folders/16JvDrDlHUkxfN75TsHAF5ZpanMfTwyzb?usp=drive_link",
+      "video-agilidade": "https://drive.google.com/drive/folders/17CrD7UIVJFhC7QCN6JjdVClS_rNVu92W?usp=drive_link",
+      "video-controle": "https://drive.google.com/drive/folders/1oqn1uiU5GlK8wr-X3VFO6vOwd4tSk9YL?usp=drive_link",
+      "video-explosao": "https://drive.google.com/drive/folders/157557_KGBobZ6U3ufAvjKabyMBQiU7LM?usp=sharing",
+      "video-passe-finalizacao": "https://drive.google.com/drive/folders/1qBrz1UtSSHIVGE-EdjLxqEvHqnLVPklM?usp=sharing",
+      "video-drible": "https://drive.google.com/drive/folders/1JzAomtKe-iRwKh0tx9g5N44BbSijKic2?usp=sharing",
+      "video-resistencia": "https://drive.google.com/drive/folders/1SQ7JRkeEisNFayjOxn2WrrXKT41kFexl?usp=sharing",
+      "posicao-zagueiro": "https://drive.google.com/drive/folders/1p4LwyJqNHIXvb2gUd7s6ZrZ9CMXtdOwK?usp=sharing",
+      "posicao-atacante": "https://drive.google.com/drive/folders/1gXLEL8t0QmFGxUOzMgMbBpiNAD-W3SLm?usp=sharing",
+      "posicao-ponta": "https://drive.google.com/drive/folders/1M3IyRhvYRc3BQRLxZ47nD2qJj50wk3v-?usp=sharing",
+      "posicao-lateral": "https://drive.google.com/drive/folders/1OdzLxuaH-SXifDXXQEhk6vkCg3K6LrB7?usp=sharing",
+      "posicao-volante": "https://drive.google.com/drive/folders/1gfmnZJmfhqNh-rvfGuzyCCaH5ejMwnPD?usp=sharing",
+      "posicao-goleiro": "https://drive.google.com/drive/folders/176GnGXGDUSV5HCXIdxvIuHE_tvlMDxal?usp=sharing",
+    };
+    document.querySelectorAll('[data-drive]').forEach(link => {
+      const url = driveLinks[link.dataset.drive];
+      if (url) { link.href = url; link.target = '_blank'; link.rel = 'noopener'; }
+      else link.addEventListener('click', event => { event.preventDefault(); alert('Añade el enlace de este contenido en el código antes de publicar.'); });
+    });
+
+    document.querySelectorAll('details.card-details').forEach(details => {
+      const summary = details.querySelector('summary');
+      let animation;
+
+      const finish = () => {
+        details.style.height = '';
+        details.style.overflow = '';
+        animation = undefined;
+      };
+
+      const openCard = () => {
+        const startHeight = `${details.offsetHeight}px`;
+        details.open = true;
+        const endHeight = `${details.offsetHeight}px`;
+        details.style.height = startHeight;
+        details.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          animation = details.animate({ height: [startHeight, endHeight] }, { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+          animation.onfinish = finish;
+        });
+      };
+
+      const closeCard = () => {
+        const startHeight = `${details.offsetHeight}px`;
+        const endHeight = `${summary.offsetHeight}px`;
+        details.style.height = startHeight;
+        details.style.overflow = 'hidden';
+        animation = details.animate({ height: [startHeight, endHeight] }, { duration: 300, easing: 'cubic-bezier(.4, 0, 1, 1)' });
+        animation.onfinish = () => {
+          details.open = false;
+          finish();
+        };
+      };
+
+      summary.addEventListener('click', event => {
+        event.preventDefault();
+        if (animation) animation.cancel();
+        details.open ? closeCard() : openCard();
+      });
+    });
+  </script>
+</body>
+</html>

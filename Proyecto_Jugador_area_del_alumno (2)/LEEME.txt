@@ -1,7 +1,0 @@
-PROYECTO JUGADOR · Área del alumno (con contraseña)
-
-1) Sube TODA la carpeta (index.html + manifest.webmanifest + images/ + fonts/) a tu hosting (Vercel, por ejemplo, con https).
-2) Contraseña de acceso: la misma que aparece en el PDF "Acceso_Proyecto_Jugador.pdf". No distingue mayúsculas de minúsculas.
-3) Los enlaces de Google Drive están dentro de index.html, cifrados con la contraseña; se descifran en el navegador al entrar. Son los mismos 35 enlaces de antes.
-4) Para cambiar la contraseña hay que regenerar el bloque cifrado (VAULT) y actualizar el PDF.
-5) La página lleva noindex y manifest: el alumno puede usar "Añadir a la pantalla de inicio" y se abre como una app.
